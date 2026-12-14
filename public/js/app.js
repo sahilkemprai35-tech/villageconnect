@@ -232,7 +232,26 @@ $(".comment-box", card).onsubmit = async e => {
     });
   }catch(e){$("#feedList").innerHTML=`<div class="empty">${esc(e.message)}</div>`}
 }
-$("#postForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/posts",{method:"POST",body:formData(e.currentTarget)});e.currentTarget.reset();toast("Post published.");loadFeed()}catch(err){toast(err.message)}});
+$("#postForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  try {
+    await api("/api/posts", {
+      method: "POST",
+      body: formData(form)
+    });
+
+    form.reset();
+    toast("Post published successfully!");
+    await loadFeed();
+
+  } catch (err) {
+    console.error("Post error:", err);
+    toast(err.message);
+  }
+});
 async function loadReports(){
   if(!me){$("#reportList").innerHTML='<div class="panel empty">Log in to submit and view reports.</div>';return}
   try{const {reports}=await api("/api/reports");$("#reportList").innerHTML=reports.map(r=>`<div class="report-card"><b>#${r.id} · ${esc(r.title)}</b><p>${esc(r.category)} · ${esc(r.location)}<br>${esc(r.description)}</p><span class="status-pill">${esc(r.status.replace("_"," "))}</span>${["admin","moderator"].includes(me.role)?`<select class="status-change" data-id="${r.id}"><option value="">Update status…</option>${["reviewing","in_progress","resolved","rejected"].map(s=>`<option value="${s}">${s}</option>`)}</select>`:""}</div>`).join("")||'<div class="empty">No reports submitted yet.</div>';
@@ -294,7 +313,26 @@ async function loadChat(){
   if(!me){$("#chatMessages").innerHTML='<div class="empty">Log in to join the village conversation.</div>';return}
   try{const d=await api("/api/chat/history?room=village");$("#chatMessages").innerHTML="";d.messages.forEach(appendMessage);connectChat()}catch(e){toast(e.message)}
 }
-$("#chatForm").addEventListener("submit",e=>{e.preventDefault();const input=$("input",e.currentTarget);const body=input.value.trim();if(!body||!socket)return;socket.emit("chat-message",{room:"village",body});input.value=""});
+$("#chatForm").addEventListener("submit", e => {
+  e.preventDefault();
+
+  const input = $("input", e.currentTarget);
+  const body = input.value.trim();
+
+  if (!body) return;
+
+  if (!socket || !socket.connected) {
+    toast("Chat is disconnected. Please wait or refresh.");
+    return;
+  }
+
+  socket.emit("chat-message", {
+    room: "village",
+    body
+  });
+
+  input.value = "";
+});
 function appendGroupMessage(m){
   const box=$("#groupChatMessages");
   const el=document.createElement("div");el.className="message"+(me&&m.user_id===me.id?" mine":"");
