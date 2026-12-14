@@ -147,17 +147,43 @@ $("#profileForm").addEventListener("submit",async e=>{
     connectChat();await Promise.all([loadProfile(),loadFeed()]);toast("Your profile has been updated.");
   }catch(err){toast(err.message)}
 });
-$('#passwordForm').addEventListener('submit',async e=>{
+
+$('#passwordForm').addEventListener('submit', async e => {
   e.preventDefault();
-  const data=Object.fromEntries(new FormData(e.currentTarget));
-  if(data.newPassword!==data.confirmPassword){toast('New password and confirmation do not match.');return;}
-  try{
-    await api('/api/account/password',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({currentPassword:data.currentPassword,newPassword:data.newPassword})});
-    e.currentTarget.reset();
-    if(socket){socket.disconnect();socket=null;}
-    connectChat();toast('Password changed successfully.');
-  }catch(err){toast(err.message)}
+
+  const form = e.currentTarget;
+  const data = Object.fromEntries(new FormData(form));
+
+  if (data.newPassword !== data.confirmPassword) {
+    toast('New password and confirmation do not match.');
+    return;
+  }
+
+  try {
+    await api('/api/account/password', {
+      method: 'POST',
+      headers: {'Content-Type': 'application/json'},
+      body: JSON.stringify({
+        currentPassword: data.currentPassword,
+        newPassword: data.newPassword
+      })
+    });
+
+    form.reset();
+
+    if (socket) {
+      socket.disconnect();
+      socket = null;
+    }
+
+    connectChat();
+    toast('Password changed successfully.');
+
+  } catch (err) {
+    toast(err.message);
+  }
 });
+
 async function logout(){try{await api("/api/auth/logout",{method:"POST"});me=null;if(socket)socket.disconnect();socket=null;activeGroup=null;updateAuth();loadGroups();toast("You have logged out.");}catch(e){toast(e.message)}}
 async function init(){
   try{const d=await api("/api/me");me=d.user}catch(e){}
@@ -178,7 +204,30 @@ async function loadFeed(){
       $(".profile-link",card).onclick=()=>{profileTargetId=Number($(".profile-link",card).dataset.userId);showView("profile")};
       $(".like-button",card).onclick=async()=>{if(!me)return openAuth();try{await api(`/api/posts/${card.dataset.post}/like`,{method:"POST"});loadFeed()}catch(e){toast(e.message)}};
       $(".comments-toggle",card).onclick=async()=>{const area=$(".comments-area",card);area.classList.toggle("hidden");if(!area.classList.contains("hidden")){const d=await api(`/api/posts/${card.dataset.post}/comments`);$(".comment-list",card).innerHTML=d.comments.map(c=>`<p><b>${esc(c.name)}:</b> ${esc(c.body)}</p>`).join("")}};
-      $(".comment-box",card).onsubmit=async e=>{e.preventDefault();if(!me)return openAuth();try{await api(`/api/posts/${card.dataset.post}/comments`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({body:new FormData(e.currentTarget).get("body")})});e.currentTarget.reset();toast("Comment added.");}catch(err){toast(err.message)}};
+      
+$(".comment-box", card).onsubmit = async e => {
+  e.preventDefault();
+
+  if (!me) return openAuth();
+
+  const form = e.currentTarget;
+  const body = new FormData(form).get("body");
+
+  try {
+    await api(`/api/posts/${card.dataset.post}/comments`, {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({body})
+    });
+
+    form.reset();
+    toast("Comment added.");
+
+  } catch (err) {
+    toast(err.message);
+  }
+};
+
       $(".flag-button",card).onclick=async()=>{if(!me)return openAuth();const reason=prompt("Why are you reporting this post?");if(!reason)return;try{await api("/api/flags",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({content_type:"post",content_id:Number(card.dataset.post),reason})});toast("Report sent to moderators.");}catch(e){toast(e.message)}};
     });
   }catch(e){$("#feedList").innerHTML=`<div class="empty">${esc(e.message)}</div>`}

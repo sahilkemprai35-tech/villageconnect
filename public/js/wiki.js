@@ -191,7 +191,8 @@ $$('[data-auth]').forEach(button => button.addEventListener('click', () => setAu
 $('#authButton').addEventListener('click', () => { if (!currentUser) openAuth('login'); });
 $('#authForm').addEventListener('submit', async event => {
   event.preventDefault();
-  const values = Object.fromEntries(new FormData(event.currentTarget));
+  const form = event.currentTarget;
+  const values = Object.fromEntries(new FormData(event.currentTarget.reset();));
   const payload = authMode === 'login' ? { identifier:values.identifier, password:values.password } : { name:values.name, username:values.username, email:values.identifier, password:values.password };
   try {
     const result = await api(`/api/auth/${authMode}`, { method:'POST', headers:{'Content-Type':'application/json'}, body:JSON.stringify(payload) });
