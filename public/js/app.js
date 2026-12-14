@@ -258,7 +258,29 @@ async function loadReports(){
     $$(".status-change").forEach(sel=>sel.onchange=async()=>{if(!sel.value)return;try{await api(`/api/reports/${sel.dataset.id}/status`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({status:sel.value})});toast("Report status updated.");loadReports()}catch(e){toast(e.message)}});
   }catch(e){toast(e.message)}
 }
-$("#reportForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/reports",{method:"POST",body:formData(e.currentTarget)});e.currentTarget.reset();toast("Your report was submitted.");loadReports()}catch(err){toast(err.message)}});
+
+$("#reportForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  try {
+    const result = await api("/api/reports", {
+      method: "POST",
+      body: new FormData(form)
+    });
+
+    form.reset();
+    toast(`Report #${result.id} submitted successfully!`);
+
+    await loadReports();
+
+  } catch (err) {
+    console.error("Report submission error:", err);
+    toast(err.message);
+  }
+});
+
 async function loadEvents(){
   try{const {events}=await api("/api/events");$("#statEvents").textContent=events.length;$("#eventList").innerHTML=events.map(ev=>`<article class="event-card">${ev.image_path?`<img class="post-media" src="${esc(ev.image_path)}" alt="Event">`:""}<span class="event-date">${esc(new Date(ev.event_date).toLocaleString())}</span><h3>${esc(ev.title)}</h3><p>${esc(ev.description)}</p><p>⌖ ${esc(ev.location||"Location to be announced")} · by ${esc(ev.organizer)}</p></article>`).join("")||'<div class="panel empty">No events listed yet. Check back for village announcements.</div>'}catch(e){toast(e.message)}
 }
