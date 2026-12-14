@@ -269,9 +269,17 @@ $("#wikiForm").addEventListener("submit", async e => {
   }
 });
 
-function connectChat(){
-  if(!me||socket)return;
-  socket=io({withCredentials:true});
+function connectChat() {
+  if (!me || socket) return;
+
+  if (typeof window.io !== "function") {
+    console.error("Socket.IO client library is not loaded.");
+    const status = $("#chatStatus");
+    if (status) status.textContent = "Chat connection unavailable";
+    return;
+  }
+
+  socket = window.io({ withCredentials: true });
   socket.on("connect",()=>{$("#chatStatus").textContent="Live · connected";loadChat();if(activeGroup)socket.emit("join-room",`group-${activeGroup.id}`)});
   socket.on("connect_error",()=>{$("#chatStatus").textContent="Reconnect / sign in";});
   socket.on("chat-message",m=>{if(m.room==="village")appendMessage(m);else if(activeGroup && m.room===`group-${activeGroup.id}`)appendGroupMessage(m)});

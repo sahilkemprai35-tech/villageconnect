@@ -59,7 +59,14 @@ async function loadMessages() {
 }
 function connectSocket() {
   if (!me || socket) return;
-  socket = io({withCredentials:true});
+
+  if (typeof window.io !== "function") {
+    console.error("Socket.IO client library is not loaded.");
+    $("#connectionStatus").textContent = "Chat unavailable";
+    return;
+  }
+
+  socket = window.io({ withCredentials: true });
   socket.on("connect", () => { $("#connectionStatus").textContent = "Live · connected"; loadMessages(); });
   socket.on("disconnect", () => { $("#connectionStatus").textContent = "Reconnecting…"; });
   socket.on("connect_error", () => { $("#connectionStatus").textContent = "Connection unavailable"; });
