@@ -41,15 +41,46 @@ function setAuthMode(mode){
   $('#authTitle').textContent=mode==='register'?'Create your community account':'Welcome back';
 }
 $$("[data-auth]").forEach(b=>b.addEventListener("click",()=>setAuthMode(b.dataset.auth)));
-$("#authForm").addEventListener("submit",async e=>{
-  e.preventDefault();const fd=Object.fromEntries(new FormData(e.currentTarget));
-  try{
-    const payload=authMode==='login'?{identifier:fd.identifier,password:fd.password}:{name:fd.name,username:fd.username,email:fd.identifier,password:fd.password};
-    const data=await api(`/api/auth/${authMode}`,{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(payload)});
-    me=data.user;$('#authModal').classList.add('hidden');e.currentTarget.reset();updateAuth();toast('Welcome to VillageConnect!');await loadFeed();connectChat();loadGroups();
+
+$("#authForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+  const fd = Object.fromEntries(new FormData(form));
+
+  try {
+    const payload = authMode === "login"
+      ? { identifier: fd.identifier, password: fd.password }
+      : {
+          name: fd.name,
+          username: fd.username,
+          email: fd.identifier,
+          password: fd.password
+        };
+
+    const data = await api(`/api/auth/${authMode}`, {
+      method: "POST",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(payload)
+    });
+
+    me = data.user;
+    $("#authModal").classList.add("hidden");
+
+    form.reset();
+    updateAuth();
+    toast("Welcome to VillageConnect!");
+
+    await loadFeed();
+    connectChat();
+    loadGroups();
+
+  } catch (err) {
+    console.error("Authentication error:", err);
+    toast(err.message);
   }
-  catch(err){toast(err.message)}
 });
+
 function updateAuth(){
   $("#authButton").textContent=me?`${me.name} · Account`:"Login / Join";
   $("#authButton").onclick=me?()=>{profileTargetId=null;showView('profile')}:()=>openAuth();
