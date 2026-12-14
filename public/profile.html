@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Manage your VillageConnect member profile and account security.">
+  <title>My Profile | VillageConnect</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/profile.css">
+</head>
+<body class="profile-page-body">
+  <header class="topbar">
+    <a class="brand" href="/">
+      <span class="brand-mark">V</span>
+      <span>VillageConnect<small>Lairusa Hatho</small></span>
+    </a>
+    <nav class="profile-nav">
+      <a class="nav-link" href="/">Community</a>
+      <a class="nav-link active" href="/profile.html">My profile</a>
+    </nav>
+    <div class="top-actions">
+      <a class="button button-outline" href="/">Back to village</a>
+      <button id="logoutButton" class="button button-dark" type="button">Log out</button>
+    </div>
+  </header>
+
+  <main class="profile-page page">
+    <div class="profile-page-heading">
+      <div>
+        <span class="eyebrow">YOUR COMMUNITY IDENTITY</span>
+        <h1>My profile</h1>
+        <p class="muted">Manage your details, profile photo and account security.</p>
+      </div>
+      <span id="accountStatus" class="status-pill">Checking account…</span>
+    </div>
+
+    <div id="loginRequired" class="panel login-required hidden">
+      <div class="login-required-icon">↗</div>
+      <h2>Log in to view your profile</h2>
+      <p class="muted">Your VillageConnect account is required to manage profile details and security.</p>
+      <a class="button button-primary" href="/?login=1">Go to login</a>
+    </div>
+
+    <div id="profileContent" class="profile-layout hidden">
+      <section class="panel profile-summary profile-summary-card">
+        <div id="profileAvatarLarge" class="profile-avatar-large">VC</div>
+        <h2 id="profileDisplayName">Your name</h2>
+        <p id="profileUsername" class="profile-username">@username</p>
+        <p id="profileLocation" class="muted"></p>
+        <span id="profileRole" class="status-pill">Member</span>
+        <p id="profileBio" class="profile-bio">Add a short introduction about yourself.</p>
+        <p id="profileJoined" class="muted small"></p>
+        <div class="profile-stats">
+          <div><b id="profilePostCount">0</b><span>Posts</span></div>
+          <div><b id="profileGroupCount">0</b><span>Groups</span></div>
+          <div><b id="profileReportCount">0</b><span>Reports</span></div>
+        </div>
+        <a class="profile-home-link" href="/">← Return to community</a>
+      </section>
+
+      <div class="profile-settings-column">
+        <form id="profileForm" class="panel form-panel profile-edit">
+          <div class="profile-form-heading">
+            <div><span class="eyebrow">PUBLIC INFORMATION</span><h2>Edit your profile</h2></div>
+            <span class="profile-form-icon">✎</span>
+          </div>
+          <label>Display name<input name="name" minlength="2" maxlength="70" required></label>
+          <label>Username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required><small class="muted">3–24 letters, numbers or underscores.</small></label>
+          <label>Village / location<input name="location" maxlength="100" placeholder="e.g. Lairusa Hatho"></label>
+          <label>About you<textarea name="bio" maxlength="280" rows="4" placeholder="Tell your neighbours a little about yourself…"></textarea><small class="muted">Up to 280 characters.</small></label>
+          <label>Profile photo<input id="profileAvatarInput" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WEBP · Maximum 3 MB.</small></label>
+          <div class="profile-preview-row"><div id="profileAvatarPreview" class="profile-avatar-preview">VC</div><span class="muted small">Photo preview</span></div>
+          <div class="profile-email-row"><span>Email address</span><b id="profileEmail">—</b><small class="muted">Your email is private and cannot be changed here.</small></div>
+          <button id="saveProfileButton" class="button button-primary" type="submit">Save changes</button>
+        </form>
+
+        <form id="passwordForm" class="panel form-panel account-security profile-password-card">
+          <div class="profile-form-heading">
+            <div><span class="eyebrow">ACCOUNT PROTECTION</span><h2>Change password</h2></div>
+            <span class="profile-form-icon">⌑</span>
+          </div>
+          <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+          <label>New password<input name="newPassword" type="password" minlength="10" maxlength="200" autocomplete="new-password" required><small class="muted">Use at least 10 characters.</small></label>
+          <label>Confirm new password<input name="confirmPassword" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></label>
+          <button id="changePasswordButton" class="button button-primary" type="submit">Update password</button>
+          <p class="muted small">Your existing posts, messages and groups will remain attached to your account.</p>
+        </form>
+      </div>
+    </div>
+    <p id="pageMessage" class="page-message" role="status" aria-live="polite"></p>
+  </main>
+
+  <footer class="profile-footer"><b>VillageConnect</b><span>Made for Lairusa Hatho · English · हिन्दी · অসমীয়া</span><span>Share responsibly. Respect everyone.</span></footer>
+  <script src="/js/profile.js" defer></script>
+</body>
+</html>

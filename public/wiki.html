@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Explore and contribute to the shared knowledge archive of Lairusa Hatho.">
+  <title>Village Wiki | VillageConnect — Lairusa Hatho</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/wiki.css">
+</head>
+<body>
+<header class="topbar wiki-topbar">
+  <a class="brand" href="/"><span class="brand-mark">V</span><span>VillageConnect<small>Lairusa Hatho</small></span></a>
+  <nav id="mainNav">
+    <a href="/" class="nav-link">Community</a>
+    <a href="/chat.html" class="nav-link">Village chat</a>
+    <a href="/wiki.html" class="nav-link active">Village wiki</a>
+    <a href="/profile.html" id="profileLink" class="nav-link hidden">My profile</a>
+  </nav>
+  <div class="top-actions"><button id="authButton" class="button button-dark" type="button">Login / Join</button></div>
+</header>
+
+<main class="page wiki-page">
+  <section class="wiki-hero">
+    <div>
+      <span class="eyebrow">OUR SHARED KNOWLEDGE</span>
+      <h1>Village <em>Wiki</em></h1>
+      <p>Preserve the stories, places, culture, history and local knowledge of Lairusa Hatho — together.</p>
+      <div class="wiki-hero-actions"><a href="#articles" class="button button-primary">Explore articles</a><button id="contributeTop" class="button button-outline" type="button">＋ Contribute knowledge</button></div>
+    </div>
+    <div class="wiki-hero-art" aria-hidden="true"><div class="book book-back"></div><div class="book book-front"><span>LAIRUSA<br>HATHO</span><small>COMMUNITY ARCHIVE</small></div><div class="book-leaf">✦</div></div>
+  </section>
+
+  <section class="wiki-toolbar" id="articles">
+    <div><span class="eyebrow">COMMUNITY ARCHIVE</span><h2>Explore knowledge</h2><p class="muted">Read, search and help improve the village record.</p></div>
+    <div class="wiki-search-wrap"><label class="sr-only" for="wikiSearch">Search articles</label><input id="wikiSearch" type="search" placeholder="Search titles, categories or content…"><span aria-hidden="true">⌕</span></div>
+  </section>
+  <div class="wiki-categories" id="categoryFilters" aria-label="Filter articles by category">
+    <button class="category-chip active" data-category="all" type="button">All articles</button>
+    <button class="category-chip" data-category="History" type="button">History</button>
+    <button class="category-chip" data-category="Culture" type="button">Culture</button>
+    <button class="category-chip" data-category="Places" type="button">Places</button>
+    <button class="category-chip" data-category="People" type="button">People</button>
+    <button class="category-chip" data-category="Education" type="button">Education</button>
+    <button class="category-chip" data-category="Traditions" type="button">Traditions</button>
+    <button class="category-chip" data-category="General" type="button">General</button>
+  </div>
+
+  <section class="wiki-content-layout">
+    <div class="wiki-results-column">
+      <div class="wiki-results-head"><b id="articleCount">Loading articles…</b><button id="refreshWiki" class="text-button" type="button">↻ Refresh</button></div>
+      <div id="wikiList" class="wiki-article-grid"><div class="panel empty">Loading the village knowledge archive…</div></div>
+      <div id="wikiEmpty" class="panel empty hidden">No articles match your search. Try another keyword or category.</div>
+    </div>
+    <aside class="wiki-side-column">
+      <div class="panel wiki-guidelines">
+        <span class="wiki-side-icon">✎</span><h3>Every neighbour can contribute</h3>
+        <p>Help future generations learn about our village. Share clear, useful and respectful information.</p>
+        <ul><li>Prefer verified facts and first-hand knowledge.</li><li>Add sources or explain where information came from.</li><li>Respect privacy; do not publish personal details.</li><li>Avoid rumours and unverified allegations.</li></ul>
+        <button id="contributeSide" class="button button-primary full" type="button">Write an article</button>
+      </div>
+      <div class="panel wiki-about"><b>About this archive</b><p class="muted">This is a shared community resource. Article revisions are recorded so readers can review how knowledge has changed.</p><div class="wiki-stat"><span>Published articles</span><b id="wikiTotal">—</b></div></div>
+    </aside>
+  </section>
+
+  <section id="editorSection" class="panel wiki-editor hidden">
+    <div class="wiki-editor-heading"><div><span class="eyebrow">COMMUNITY CONTRIBUTION</span><h2 id="editorTitle">Write a village article</h2><p class="muted">Use a clear title and include useful details.</p></div><button id="closeEditor" class="close-editor" type="button" aria-label="Close editor">×</button></div>
+    <form id="wikiForm" class="wiki-form">
+      <label>Article title<input name="title" minlength="4" maxlength="140" required placeholder="e.g. History of Lairusa Hatho"></label>
+      <label>Category<select name="category"><option>History</option><option>Culture</option><option>Places</option><option>People</option><option>Education</option><option>Traditions</option><option>General</option></select></label>
+      <label>Article content<textarea name="content" minlength="30" maxlength="12000" rows="10" required placeholder="Write the article here. Include dates, context and sources where possible…"></textarea><small class="muted">30–12,000 characters. Line breaks are preserved.</small></label>
+      <div class="wiki-form-actions"><button id="cancelEditor" class="button button-outline" type="button">Cancel</button><button id="publishButton" class="button button-primary" type="submit">Publish article</button></div>
+    </form>
+  </section>
+  <footer><b>VillageConnect</b><span>Knowledge belongs to the community · Lairusa Hatho</span><span>English · हिन्दी · অসমীয়া</span></footer>
+</main>
+
+<div id="articleModal" class="wiki-modal hidden" role="dialog" aria-modal="true" aria-labelledby="articleModalTitle"><div class="wiki-modal-card"><button class="wiki-modal-close" data-close-modal="articleModal" type="button" aria-label="Close">×</button><div id="articleModalBody"></div></div></div>
+<div id="authModal" class="modal hidden"><div class="modal-card"><button id="closeAuth" class="close" aria-label="Close">×</button><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h2 id="authTitle">Welcome back</h2><div class="auth-tabs"><button class="active" data-auth="login" type="button">Login</button><button data-auth="register" type="button">Create account</button></div><form id="authForm"><label id="nameField" class="hidden">Your name<input name="name" minlength="2" maxlength="70"></label><label id="usernameField" class="hidden">Choose a username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}"></label><label><span id="identifierLabel">Email or username</span><input name="identifier" type="text" required autocomplete="username"></label><label>Password<input name="password" type="password" required minlength="10" autocomplete="current-password"></label><button class="button button-primary full" type="submit">Continue</button></form><p class="muted small">Passwords must be at least 10 characters.</p></div></div>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="/js/wiki.js"></script>
+</body>
+</html>

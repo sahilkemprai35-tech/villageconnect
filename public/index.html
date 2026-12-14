@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VillageConnect — the digital community of Lairusa Hatho.">
+  <title>VillageConnect | Lairusa Hatho</title>
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+<header class="topbar">
+  <a class="brand" href="#"><span class="brand-mark">V</span><span>VillageConnect<small>Lairusa Hatho</small></span></a>
+  <nav id="mainNav">
+    <button data-view="feed" class="nav-link active" data-i18n="feed">Community</button>
+    <button data-view="reports" class="nav-link" data-i18n="reports">Report an issue</button>
+    <a href="/events.html" class="nav-link" data-i18n="events">Events</a>
+    <button data-view="chat" class="nav-link" data-i18n="chat">Village chat</button>
+    <button data-view="wiki" class="nav-link" data-i18n="wiki">Village wiki</button>
+    <button data-view="profile" id="profileNav" class="nav-link hidden">My profile</button>
+    <button data-view="admin" id="adminNav" class="nav-link hidden">Admin</button>
+  </nav>
+  <div class="top-actions">
+    <select id="languageSelect" aria-label="Language"><option value="en">English</option><option value="hi">हिन्दी</option><option value="as">অসমীয়া</option></select>
+    <button id="authButton" class="button button-dark">Login / Join</button>
+  </div>
+</header>
+
+<main class="page">
+  <section class="hero">
+    <div class="hero-copy">
+      <span class="eyebrow">OUR VILLAGE • OUR VOICE</span>
+      <h1 id="heroTitle">One village.<br><em>One community.</em></h1>
+      <p id="heroText">Connect with neighbours, share local stories, report issues and keep the history of Lairusa Hatho alive.</p>
+      <div class="hero-actions"><button class="button button-primary" data-view="feed">Explore community</button><button class="button button-outline" data-view="reports">Report a problem</button></div>
+    </div>
+    <div class="hero-card"><div class="sun"></div><div class="hill hill-back"></div><div class="hill hill-front"></div><div class="home-label"><span>⌂</span><b>Lairusa Hatho</b><small>Growing together</small></div></div>
+  </section>
+
+  <section class="quick-stats">
+    <div><b id="statPosts">—</b><span>Community posts</span></div><div><b id="statEvents">—</b><span>Upcoming events</span></div><div><b>24/7</b><span>Community access</span></div>
+  </section>
+
+  <section id="view-feed" class="view active">
+    <div class="section-heading"><div><span class="eyebrow">COMMUNITY BOARD</span><h2 data-i18n="latest">Latest from the village</h2></div><span class="muted">Share updates with your neighbours</span></div>
+    <div id="postComposer" class="panel composer">
+      <div class="composer-top"><div class="avatar">VC</div><div><b>Have something to share?</b><small>Photos, videos, questions and local updates</small></div></div>
+      <form id="postForm"><textarea name="body" maxlength="3000" placeholder="Write a community update..."></textarea><div class="form-bottom"><label class="file-label">＋ Add photo/video<input type="file" name="media" accept="image/jpeg,image/png,image/webp,image/gif,video/mp4,video/webm"></label><button class="button button-primary" type="submit">Publish post</button></div></form>
+    </div>
+    <div id="feedList" class="feed-list"><div class="empty">Loading community posts…</div></div>
+  </section>
+
+  <section id="view-reports" class="view">
+    <div class="section-heading"><div><span class="eyebrow">MAKE A DIFFERENCE</span><h2>Report a village issue</h2><p class="muted">Help the community document problems and follow their progress.</p></div></div>
+    <div class="two-col">
+      <form id="reportForm" class="panel form-panel">
+        <h3>Submit a report</h3>
+        <label>Issue category<select name="category" required><option value="">Choose category</option><option>Roads</option><option>Water supply</option><option>Electricity</option><option>Drainage / Garbage</option><option>Public safety</option><option>School / Education</option><option>Other</option></select></label>
+        <label>Short title<input name="title" required minlength="4" maxlength="120" placeholder="Example: Road damaged near community hall"></label>
+        <label>Location<input name="location" maxlength="200" placeholder="Area / landmark (avoid private addresses)"></label>
+        <label>Description<textarea name="description" required minlength="10" maxlength="2500" rows="5" placeholder="Describe the issue clearly…"></textarea></label>
+        <label>Photo evidence (optional)<input name="media" type="file" accept="image/jpeg,image/png,image/webp,image/gif"></label>
+        <button class="button button-primary" type="submit">Submit report</button>
+      </form>
+      <div><div class="panel note-panel"><span class="note-icon">ⓘ</span><h3>How reports work</h3><ol><li>Submit a clear description.</li><li>Moderators review the report.</li><li>Status is updated as work progresses.</li><li>Members can track their own reports.</li></ol><p class="muted small">Do not use this site for emergencies. Contact the appropriate emergency service directly.</p></div><div id="reportList" class="stack-list"></div></div>
+    </div>
+  </section>
+
+  <section id="view-events" class="view">
+    <div class="section-heading"><div><span class="eyebrow">WHAT'S HAPPENING</span><h2>Village events</h2><p class="muted">Festivals, sports, meetings and community programmes.</p></div></div>
+    <form id="eventForm" class="panel form-panel staff-only hidden">
+      <h3>Publish an event (moderators)</h3><div class="form-grid"><label>Event title<input name="title" required maxlength="120"></label><label>Date and time<input name="event_date" type="datetime-local" required></label><label>Location<input name="location" maxlength="200"></label><label>Poster / photo<input name="media" type="file" accept="image/jpeg,image/png,image/webp"></label></div><label>Description<textarea name="description" required maxlength="2000"></textarea></label><button class="button button-primary">Publish event</button>
+    </form>
+    <div id="eventList" class="event-grid"></div>
+  </section>
+
+  <section id="view-chat" class="view">
+    <div class="section-heading"><div><span class="eyebrow">STAY CONNECTED</span><h2>Village chat</h2><p class="muted">A shared space for respectful community conversations.</p></div><span id="chatStatus" class="status-pill">Sign in to chat</span></div>
+    <div class="panel chat-panel"><div class="chat-toolbar"><b># village-general</b><span class="muted small">Be kind. No spam, threats or personal information.</span></div><div id="chatMessages" class="chat-messages"><div class="empty">Log in to join the conversation.</div></div><form id="chatForm" class="chat-input"><input name="body" maxlength="1000" placeholder="Write a message…" autocomplete="off" disabled><button class="button button-primary" disabled>Send</button></form></div>
+    <div class="group-chat-layout">
+      <aside class="panel group-sidebar">
+        <div class="group-sidebar-head"><div><span class="eyebrow">COMMUNITY ROOMS</span><h3>Chat groups</h3></div><button id="refreshGroups" class="text-button" type="button">Refresh</button></div>
+        <form id="createGroupForm" class="create-group-form"><label>New group name<input name="name" minlength="3" maxlength="60" required placeholder="e.g. Sports club"></label><label>Description (optional)<textarea name="description" maxlength="300" rows="2" placeholder="What is this group for?"></textarea></label><button class="button button-primary full" type="submit">＋ Create group</button></form>
+        <div id="groupList" class="group-list"><div class="empty">Log in to browse groups.</div></div>
+      </aside>
+      <div class="panel chat-panel group-chat-panel">
+        <div class="chat-toolbar"><div><b id="groupChatTitle">Select a group</b><div id="groupChatMeta" class="muted small">Join a group to start chatting.</div></div><div class="group-toolbar-actions"><button id="groupMembersButton" class="text-button" type="button" disabled>Members</button><button id="leaveGroupButton" class="text-button" type="button" disabled>Leave</button></div></div>
+        <div id="groupChatMessages" class="chat-messages"><div class="empty">Choose a group from the list.</div></div>
+        <form id="groupChatForm" class="chat-input"><input name="body" maxlength="1000" placeholder="Write a group message…" autocomplete="off" disabled><button class="button button-primary" disabled>Send</button></form>
+      </div>
+    </div>
+    <div id="groupMembersPanel" class="panel group-members-panel hidden"><div class="group-sidebar-head"><h3>Group members</h3><button id="closeGroupMembers" class="text-button" type="button">Close</button></div><div id="groupMembersList" class="member-list"></div></div>
+  </section>
+
+  <section id="view-wiki" class="view">
+    <div class="section-heading"><div><span class="eyebrow">OUR SHARED KNOWLEDGE</span><h2>Village knowledge</h2><p class="muted">Build a community-edited record of Lairusa Hatho.</p></div></div>
+    <form id="wikiForm" class="panel form-panel">
+      <h3>Contribute an article</h3><label>Article title<input name="title" required minlength="4" maxlength="140" placeholder="History of Lairusa Hatho"></label><label>Category<select name="category"><option>History</option><option>Culture</option><option>Places</option><option>People</option><option>Education</option><option>Traditions</option><option>General</option></select></label><label>Article content<textarea name="content" required minlength="30" maxlength="12000" rows="6" placeholder="Write verified, respectful information. Mention sources where possible."></textarea></label><button class="button button-primary">Submit article</button><p class="muted small">Articles are public. Do not add private details or unverified allegations about individuals.</p>
+    </form>
+    <div id="wikiList" class="wiki-list"></div>
+  </section>
+
+  <section id="view-profile" class="view">
+    <div class="section-heading"><div><span class="eyebrow">YOUR COMMUNITY IDENTITY</span><h2 id="profilePageTitle">My profile</h2><p class="muted" id="profilePageSubtitle">Manage how neighbours see you on VillageConnect.</p></div></div>
+    <div class="profile-layout">
+      <section class="panel profile-summary">
+        <div id="profileAvatarLarge" class="profile-avatar-large">VC</div>
+        <h3 id="profileDisplayName">Your name</h3>
+        <p id="profileUsername" class="muted small">@username</p>
+        <p id="profileLocation" class="muted small"></p>
+        <span id="profileRole" class="status-pill">Member</span>
+        <p id="profileBio" class="profile-bio">Add a short introduction about yourself.</p>
+        <p id="profileJoined" class="muted small"></p>
+        <div class="profile-stats"><div><b id="profilePostCount">0</b><span>Posts</span></div><div><b id="profileGroupCount">0</b><span>Groups</span></div><div id="profileReportStat"><b id="profileReportCount">0</b><span>Reports</span></div></div>
+      </section>
+      <form id="profileForm" class="panel form-panel profile-edit">
+        <h3>Edit your profile</h3>
+        <label>Display name<input name="name" minlength="2" maxlength="70" required></label>
+        <label>Username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" required><small class="muted">3–24 letters, numbers or underscores. Your public profile identifier.</small></label>
+        <label>Village / location<input name="location" maxlength="100" placeholder="e.g. Lairusa Hatho"></label>
+        <label>About you<textarea name="bio" maxlength="280" rows="4" placeholder="Tell your neighbours a little about yourself…"></textarea><small class="muted">Up to 280 characters.</small></label>
+        <label>Profile photo<input id="profileAvatarInput" name="avatar" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WEBP · Maximum 3 MB.</small></label>
+        <div class="profile-preview-row"><div id="profileAvatarPreview" class="profile-avatar-preview">VC</div><span class="muted small">This photo will appear beside your posts and profile.</span></div>
+        <p class="muted small">Account email: <b id="profileEmail">—</b>. Your email is private and cannot be changed here.</p>
+        <button class="button button-primary" type="submit">Save profile</button>
+      </form>
+      <form id="passwordForm" class="panel form-panel account-security">
+        <h3>Account security</h3>
+        <label>Current password<input name="currentPassword" type="password" autocomplete="current-password" required></label>
+        <label>New password<input name="newPassword" type="password" minlength="10" maxlength="200" autocomplete="new-password" required><small class="muted">Use at least 10 characters.</small></label>
+        <label>Confirm new password<input name="confirmPassword" type="password" minlength="10" maxlength="200" autocomplete="new-password" required></label>
+        <button class="button button-primary" type="submit">Change password</button>
+        <p class="muted small">Changing your password keeps your account and village content. You will remain signed in.</p>
+      </form>
+    </div>
+  </section>
+
+  <section id="view-admin" class="view">
+    <div class="section-heading"><div><span class="eyebrow">SITE MANAGEMENT</span><h2>Moderation desk</h2></div></div>
+    <div class="panel"><h3>Open content flags</h3><div id="flagList" class="stack-list">Admin API is available; flag review UI can be extended in the next iteration.</div></div>
+  </section>
+  <footer><b>VillageConnect</b><span>Made for Lairusa Hatho · English · हिन्दी · অসমীয়া</span><span>Share responsibly. Respect everyone.</span></footer>
+</main>
+
+<div id="authModal" class="modal hidden"><div class="modal-card"><button id="closeModal" class="close" aria-label="Close">×</button><div class="eyebrow">WELCOME TO THE COMMUNITY</div><h2 id="authTitle">Join VillageConnect</h2><div class="auth-tabs"><button class="active" data-auth="login">Login</button><button data-auth="register">Create account</button></div><form id="authForm"><label id="nameField" class="hidden">Your name<input name="name" minlength="2" maxlength="70"></label><label id="usernameField" class="hidden">Choose a username<input name="username" minlength="3" maxlength="24" pattern="[A-Za-z0-9_]{3,24}" autocomplete="username"><small class="muted">3–24 letters, numbers or underscores.</small></label><label><span id="identifierLabel">Email or username</span><input name="identifier" type="text" required autocomplete="username"></label><label>Password<input name="password" type="password" required minlength="10" autocomplete="current-password"></label><button class="button button-primary full">Continue</button></form><p class="muted small">Passwords must be at least 10 characters.</p></div></div>
+<div id="toast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script><script src="/js/app.js"></script>
+</body></html>

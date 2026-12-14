@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="VillageConnect community chat for Lairusa Hatho.">
+  <title>Village Chat | VillageConnect</title>
+  <link rel="stylesheet" href="/css/style.css">
+  <link rel="stylesheet" href="/css/chat.css">
+</head>
+<body class="chat-page">
+<header class="topbar">
+  <a class="brand" href="/"><span class="brand-mark">V</span><span>VillageConnect<small>Lairusa Hatho</small></span></a>
+  <nav class="chat-nav"><a class="nav-link" href="/">Community</a><a class="nav-link active" href="/chat.html">Village chat</a><a class="nav-link" href="/profile.html">My profile</a></nav>
+  <div class="top-actions"><span id="chatUser" class="chat-user-label">Checking account…</span><button id="loginButton" class="button button-dark hidden" type="button">Login / Join</button><button id="logoutButton" class="button button-outline hidden" type="button">Log out</button></div>
+</header>
+<main class="page chat-page-main">
+  <div class="section-heading chat-heading"><div><span class="eyebrow">STAY CONNECTED</span><h2>Village chat</h2><p class="muted">Talk with neighbours, join interest groups and share useful community updates.</p></div><span id="connectionStatus" class="status-pill">Checking connection</span></div>
+  <div id="signedOutNotice" class="panel signed-out-notice hidden"><div><b>Sign in to join the conversation</b><p class="muted">Village chat and group rooms are available to registered community members.</p></div><a class="button button-primary" href="/?login=1">Login / Create account</a></div>
+  <div class="chat-workspace">
+    <aside class="panel room-sidebar">
+      <div class="room-sidebar-top"><div><span class="eyebrow">PUBLIC ROOM</span><h3>Village rooms</h3></div><span class="online-dot" title="Live chat"></span></div>
+      <button id="villageRoomButton" class="room-button active" type="button"><span class="room-hash">#</span><span><b>village-general</b><small>Everyone in the village</small></span></button>
+      <div class="group-section-head"><div><span class="eyebrow">COMMUNITY GROUPS</span><h3>Groups</h3></div><button id="refreshGroups" class="text-button" type="button">Refresh</button></div>
+      <form id="createGroupForm" class="create-chat-group hidden">
+        <label>Group name<input name="name" minlength="3" maxlength="60" required placeholder="e.g. Sports club"></label>
+        <label>Description<textarea name="description" maxlength="300" rows="2" placeholder="What is this group for?"></textarea></label>
+        <button class="button button-primary full" type="submit">＋ Create group</button>
+      </form>
+      <div id="groupList" class="chat-group-list"><div class="empty">Sign in to view groups.</div></div>
+      <p class="chat-guidelines">Keep conversations respectful. Do not share passwords, private addresses, threats or spam.</p>
+    </aside>
+    <section class="panel conversation-panel">
+      <div class="conversation-header">
+        <div class="conversation-title"><span id="roomIcon" class="conversation-icon">#</span><div><h3 id="roomTitle">village-general</h3><p id="roomSubtitle" class="muted small">Public village conversation</p></div></div>
+        <div class="conversation-actions"><button id="membersButton" class="text-button hidden" type="button">Members</button><button id="leaveGroupButton" class="text-button hidden" type="button">Leave group</button></div>
+      </div>
+      <div id="messageList" class="chat-messages chat-message-list" aria-live="polite"><div class="empty">Log in to join the village conversation.</div></div>
+      <div class="composer-hint">Be kind and keep messages useful to the community.</div>
+      <form id="messageForm" class="chat-input chat-message-form"><input name="body" maxlength="1000" autocomplete="off" placeholder="Write a message…" disabled><button class="button button-primary" type="submit" disabled>Send</button></form>
+    </section>
+  </div>
+  <section id="membersPanel" class="panel chat-members-panel hidden"><div class="group-sidebar-head"><div><span class="eyebrow">GROUP DETAILS</span><h3>Members</h3></div><button id="closeMembers" class="text-button" type="button">Close</button></div><div id="membersList" class="member-list"></div></section>
+</main>
+<div id="chatToast" class="toast" role="status"></div>
+<script src="/socket.io/socket.io.js"></script>
+<script src="/js/chat.js"></script>
+</body>
+</html>

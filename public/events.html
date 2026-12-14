@@ -1,0 +1,27 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Discover festivals, meetings, sports and community programmes in Lairusa Hatho.">
+  <title>Village Events | VillageConnect</title>
+  <link rel="stylesheet" href="/css/style.css"><link rel="stylesheet" href="/css/events.css">
+</head>
+<body>
+<header class="topbar events-topbar">
+  <a class="brand" href="/"><span class="brand-mark">V</span><span>VillageConnect<small>Lairusa Hatho</small></span></a>
+  <nav><a class="nav-link" href="/">Community</a><a class="nav-link active" href="/events.html">Events</a><a class="nav-link" href="/chat.html">Village chat</a><a class="nav-link" href="/wiki.html">Village wiki</a><a class="nav-link" href="/profile.html">My profile</a></nav>
+  <div class="top-actions"><span id="accountLabel" class="muted small"></span><a id="accountLink" class="button button-dark" href="/?login=1">Login / Join</a></div>
+</header>
+<main class="events-page">
+  <section class="events-hero"><div><span class="eyebrow">WHAT'S HAPPENING IN OUR COMMUNITY</span><h1>Village <em>events.</em></h1><p>Festivals, sports, meetings and programmes that bring Lairusa Hatho together.</p><a class="button button-primary" href="#eventListing">Explore events ↓</a></div><div class="events-hero-art" aria-hidden="true"><span>✦</span><b>Meet<br>Connect<br>Celebrate</b><small>LAIRUSA HATHO</small></div></section>
+  <section class="events-controls" id="eventListing"><div><span class="eyebrow">COMMUNITY CALENDAR</span><h2>Discover what's coming up</h2></div><div class="event-filters"><input id="eventSearch" type="search" placeholder="Search events…" aria-label="Search events"><select id="eventFilter" aria-label="Filter events"><option value="upcoming">Upcoming events</option><option value="all">All events</option><option value="past">Past events</option></select><button id="refreshEvents" class="button button-outline" type="button">Refresh</button></div></section>
+  <section id="staffEventPanel" class="panel staff-event-panel hidden"><div class="staff-panel-heading"><div><span class="eyebrow">COMMUNITY ORGANISERS</span><h2>Publish an event</h2><p class="muted">This form is available to moderators and admins.</p></div><span class="staff-tag">STAFF</span></div>
+    <form id="eventForm" class="event-form"><label>Event title<input name="title" required maxlength="120" placeholder="e.g. Village sports day"></label><label>Date and time<input name="event_date" type="datetime-local" required></label><label>Location<input name="location" maxlength="200" placeholder="Ground, hall or meeting point"></label><label class="wide-field">Description<textarea name="description" required maxlength="2000" rows="4" placeholder="Tell neighbours what the event is about…"></textarea></label><label class="wide-field">Poster or photo (optional)<input name="media" type="file" accept="image/jpeg,image/png,image/webp"><small class="muted">JPG, PNG or WEBP. Follow your server's upload limit.</small></label><div class="wide-field"><button class="button button-primary" type="submit">＋ Publish event</button></div></form>
+  </section>
+  <div id="eventSummary" class="event-summary" aria-live="polite">Loading community events…</div>
+  <section id="eventGrid" class="events-grid" aria-live="polite"><div class="panel empty">Loading events…</div></section>
+  <footer class="events-footer"><b>VillageConnect</b><span>Made for Lairusa Hatho · Share responsibly. Respect everyone.</span><a href="/">Back to community</a></footer>
+</main>
+<div id="eventsToast" class="events-toast" role="status" aria-live="polite"></div>
+<script src="/js/events.js" defer></script>
+</body></html>

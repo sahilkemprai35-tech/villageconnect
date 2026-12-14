@@ -1,0 +1,52 @@
+VILLAGECONNECT — QUICK WINDOWS SETUP
+
+1) Install Node.js 20 LTS or newer.
+2) Extract the ZIP to C:\VillageConnect.
+3) Open the folder in VS Code.
+4) Open Terminal > New Terminal.
+5) Run:
+   Copy-Item .env.example .env
+   notepad .env
+6) Replace SESSION_SECRET and ADMIN_PASSWORD with strong unique values.
+7) Run:
+   npm.cmd install
+   npm.cmd start
+8) Visit http://localhost:3000
+
+If `npm` works in your terminal, you can use `npm install` and `npm start`.
+
+Admin email/password are taken from .env on first startup. Keep .env private.
+For public access, configure a Cloudflare Tunnel and your domain as described in README.md.
+
+
+const db = require("./database/db");
+
+
+app.use(express.json());
+app.use(express.urlencoded({ extended: true }));
+
+app.get("/api/test-db", (req, res) => {
+    const users = db.prepare("SELECT * FROM users").all();
+
+    res.json({
+        success: true,
+        message: "SQLite connected successfully!",
+        users
+    });
+});
+app.get("/api/test-db", (req, res) => {
+    try {
+        const users = db.prepare("SELECT * FROM users").all();
+
+        res.json({
+            success: true,
+            message: "SQLite connected successfully!",
+            users
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            error: error.message
+        });
+    }
+});

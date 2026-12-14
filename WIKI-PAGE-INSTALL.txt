@@ -1,0 +1,44 @@
+VILLAGECONNECT — STANDALONE WIKI PAGE ADD-ON
+
+FILES TO COPY INTO YOUR EXISTING PROJECT:
+1) public/wiki.html
+2) public/css/wiki.css
+3) public/js/wiki.js
+4) Replace public/index.html with the supplied updated index.html (only the Chat, Wiki and Profile navigation links are standalone links; the rest of your existing homepage is retained from the profile-page version).
+5) Replace public/js/app.js with the supplied app.js only if you are not already using the profile-page version. Otherwise keep your existing current app.js.
+
+KEEP THESE EXISTING ITEMS:
+- server.js (no server changes required)
+- package.json and node_modules
+- .env
+- data/ including villageconnect.db
+- uploads/
+- public/css/style.css (keep your current stylesheet; do not replace it with an older copy)
+- public/chat.html, public/css/chat.css and public/js/chat.js
+- public/profile.html, public/css/profile.css and public/js/profile.js
+
+The wiki page uses the existing endpoints:
+GET /api/me
+GET /api/wiki
+POST /api/wiki
+PUT /api/wiki/:id
+GET /api/wiki/:id/revisions
+
+No new npm packages or database migrations are required.
+
+WINDOWS INSTALLATION:
+1. Stop the server with Ctrl+C.
+2. Copy the three wiki files into the matching public folders.
+3. Update the Wiki link in your existing public/index.html to:
+   <a href="/wiki.html" class="nav-link">Village wiki</a>
+   If you use the updated index.html supplied here, check that its Chat and Profile links still match your installed standalone pages.
+4. Start the server from your project folder:
+   npm.cmd start
+5. Open http://localhost:3000/wiki.html
+
+NOTES:
+- Articles can be read without signing in; login is required to publish or edit.
+- The backend enforces ownership: members can edit their own articles; moderators/admins can edit any article.
+- Revision history displays the saved revision title, contributor and date. The existing API does not expose full historical article text.
+- The category is selected when publishing; the existing PUT endpoint only updates title and content, so category is not changed by the edit form.
+- Syntax/markup checks are not a substitute for testing with two real accounts in your browser.
