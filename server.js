@@ -652,13 +652,11 @@ app.use((err,_req,res,_next) => {
 });
 app.get("*", (req,res) => res.sendFile(path.join(ROOT,"public","index.html")));
 
-server.listen(PORT,"127.0.0.1",()=>console.log(`VillageConnect running at http://localhost:${PORT}`));
+server.listen(PORT, "0.0.0.0", () => {
+  console.log(`VillageConnect running on port ${PORT}`);
+});
 
-process.on("SIGINT",()=>{db.close();process.exit(0);});
-
-
-
-
-app.listen(3000, () => {
-    console.log("Server running at http://localhost:3000");
+process.on("SIGINT", () => {
+  db.close();
+  process.exit(0);
 });
