@@ -259,7 +259,7 @@ async function loadReports(){
   }catch(e){toast(e.message)}
 }
 
-$("#reportForm").addEventListener("submit", async e => {
+$("#reportForm").addEventListener("submit", async (e) => {
   e.preventDefault();
 
   const form = e.currentTarget;
@@ -271,6 +271,7 @@ $("#reportForm").addEventListener("submit", async e => {
     });
 
     form.reset();
+
     toast(`Report #${result.id} submitted successfully!`);
 
     await loadReports();
