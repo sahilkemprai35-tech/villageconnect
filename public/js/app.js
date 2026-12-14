@@ -167,7 +167,28 @@ $("#eventForm").addEventListener("submit",async e=>{e.preventDefault();try{await
 async function loadWiki(){
   try{const {articles}=await api("/api/wiki");$("#wikiList").innerHTML=articles.map(a=>`<article class="wiki-card"><span class="event-date">${esc(a.category)} · Updated ${esc(a.updated_at)}</span><h3>${esc(a.title)}</h3><p>${esc(a.content)}</p><small class="muted">Contributed by ${esc(a.author)}</small><button class="text-button revision-button" data-id="${a.id}">View revision history</button></article>`).join("")||'<div class="panel empty">The village knowledge archive is waiting for its first article.</div>';$$(".revision-button").forEach(b=>b.onclick=async()=>{const d=await api(`/api/wiki/${b.dataset.id}/revisions`);toast(`${d.revisions.length} saved revision(s).`)})}catch(e){toast(e.message)}
 }
-$("#wikiForm").addEventListener("submit",async e=>{e.preventDefault();try{await api("/api/wiki",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(Object.fromEntries(new FormData(e.currentTarget)))});e.currentTarget.reset();toast("Article published.");loadWiki()}catch(err){toast(err.message)}});
+
+$("#wikiForm").addEventListener("submit", async e => {
+  e.preventDefault();
+
+  const form = e.currentTarget;
+
+  try {
+    await api("/api/wiki", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify(Object.fromEntries(new FormData(form)))
+    });
+
+    form.reset();
+    toast("Article published.");
+    loadWiki();
+
+  } catch (err) {
+    toast(err.message);
+  }
+});
+
 function connectChat(){
   if(!me||socket)return;
   socket=io({withCredentials:true});
